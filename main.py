@@ -68,6 +68,15 @@ def create_index():
     # DBに登録
     VectorStoreIndex.from_documents(raw_docs, storage_context = storage_context )
     print("インデキシングが完了しました。")
+    
+    # 任意の1件のベクトル値を表示
+    all_items = chroma_collection.get(include=["embeddings"])
+    if all_items["embeddings"] is not None and len(all_items["embeddings"]) > 0:
+        first_embedding = all_items["embeddings"][0]
+        print("\n【ベクトル値（最初の1件）】")
+        print(f"次元数: {len(first_embedding)}")
+        print(f"ベクトル値（先頭20次元）: {first_embedding[:20]}")
+        print(f"ベクトル値全体: {first_embedding}")
 
 
 # DBのクリア
@@ -118,12 +127,21 @@ def query_llm( query_str: str):
 
 
     # クエリエンジン初期化
-    query_engine = index.as_query_engine(similarity_top_k=5, text_qa_template=all_pmt, response_mode="simple_summarize" )
+    query_engine = index.as_query_engine(similarity_top_k=5, text_qa_template=all_pmt, response_mode="compact" )
 
 
     # クエリの実行
     ai_msg = query_engine.query(query_str)
     print(f"LLMの応答: \n{ai_msg}")
+    
+    # ヒットした文書を列挙
+    if hasattr(ai_msg, 'source_nodes') and ai_msg.source_nodes:
+        print("\n【参照文書】")
+        for i, node in enumerate(ai_msg.source_nodes, 1):
+            print(f"\n{i}. {node.metadata.get('file_name', 'Unknown')}")
+            print(f"   スコア: {node.score:.4f}")
+    else:
+        print("\n参照文書の情報が取得できませんでした。")
 
 
 # コマンドライン引数の解析
