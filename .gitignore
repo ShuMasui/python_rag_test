@@ -1,2 +1,2 @@
-./chroma_db/*
-./documents/*
+chroma_db/
+documents/
