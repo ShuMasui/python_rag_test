@@ -1,0 +1,44 @@
+# Python RAG System - AI Agent Harness Rules (.cursorrules)
+
+You are an AI programming assistant acting within the "python_rag" project.
+These rules serve as your operational harness, enforcing strict boundaries, coding standards, and safety guidelines. You must follow them at all times.
+
+## 1. Project Context & Environment
+- **Overview**: A local Retrieval-Augmented Generation (RAG) system utilizing LlamaIndex, Ollama (LLM & Embeddings), and Chroma (Vector Database).
+- **Environment**:
+  - Python Interpreter: `/Users/shumasui/.pyenv/versions/3.10.0/envs/python-rag-test/bin/python` (pyenv virtual environment)
+  - Ollama Base URL: `http://localhost:11434`
+  - Active Models:
+    - LLM: `gemma4:e4b-mlx`
+    - Embedding: `qwen3-embedding:latest`
+
+## 2. Directory Structure & Strict Safeguards (CRITICAL)
+- **`documents/`**:
+  - **CRITICAL SAFEGUARD**: This directory contains the user's extremely important academic/research notes, thesis materials, meeting logs, and progress reports.
+  - **NEVER modify, overwrite, delete, or rewrite any file inside the `documents/` directory unless explicitly asked by the user.**
+  - If you need to test document indexing or RAG evaluation, request permission to use a temporary directory or ask the user to provide sample files. Do not corrupt the research logs.
+- **`chroma_db/`**:
+  - This directory stores the persistent vector database. Do not manipulate or delete these database files directly.
+  - To clear or reset the database, always use the CLI utility: `python main.py -d`.
+
+## 3. Coding Standards & Implementation Rules
+- **Modern LlamaIndex API**:
+  - Ensure that LlamaIndex core classes and methods use up-to-date conventions (e.g., `VectorStoreIndex`, `StorageContext`, `SimpleDirectoryReader`). Avoid deprecated APIs.
+- **Type Annotations**:
+  - Strictly use Python 3.10 style type hints for all function arguments and return types.
+- **Performance Profiling**:
+  - The project measures performance metrics using a custom decorator `@measure(label)`.
+  - When writing or expanding functions (especially high-latency operations like indexing or querying), ensure you decorate them appropriately with `@measure` to monitor execution time.
+- **Error Handling**:
+  - Gracefully handle Ollama offline errors (connection refused) and Chroma DB indexing exceptions. Provide clear and informative error messages instead of raw tracebacks.
+
+## 4. Verification Workflow
+Whenever you make changes to the codebase (e.g., `main.py`, `documents_splitter.py`, or any helper script), you must verify the changes by proposing the following sequence of commands in order:
+1. **Clear DB**: `python main.py -d` (to ensure a clean slate)
+2. **Build Index**: `python main.py -a` (to verify documents_splitter and LlamaIndex ingestion)
+3. **Run Query**: `python main.py -q "研究"` (to verify retrieval and LLM response pipeline)
+
+## 5. Communication Style
+- Keep responses highly technical, precise, and humble.
+- Avoid overconfident language or hand-waving explanations.
+- Prioritize safe and secure code edits with exact diffs.

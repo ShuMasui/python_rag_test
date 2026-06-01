@@ -13,6 +13,7 @@ from llama_index.core import (
     PromptTemplate
 )
 from llama_index.core.node_parser import SentenceSplitter
+from llama_index.core.postprocessor import LLMRerank
 
 
 # その他
@@ -126,8 +127,21 @@ def query_llm( query_str: str):
     ''')
 
 
+    # Rerankerの初期化
+    reranker = LLMRerank(
+        choice_batch_size=5,
+        top_n=3,
+        llm=Settings.llm
+    )
+
+
     # クエリエンジン初期化
-    query_engine = index.as_query_engine(similarity_top_k=5, text_qa_template=all_pmt, response_mode="compact" )
+    query_engine = index.as_query_engine(
+        similarity_top_k=10,
+        node_postprocessors=[reranker],
+        text_qa_template=all_pmt,
+        response_mode="compact"
+    )
 
 
     # クエリの実行
